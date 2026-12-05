@@ -119,8 +119,8 @@
             const deltaX = e.clientX - prevX;
             const deltaY = e.clientY - prevY;
 
-            model.object3D.rotation.y += deltaY * 0.005; // spin ledt or right
-            model.object3D.rotation.x -= deltaX * 0.005; // tilt up and down
+            model.object3D.rotation.y += deltaX * 0.005; // spin ledt or right
+            model.object3D.rotation.x -= deltaY * 0.005; // tilt up and down
 
             prevX = e.clientX;
             prevY = e.clientY;
