@@ -65,7 +65,7 @@
             if (isBusy) return; // to ignore spam click while animating
             isBusy = true;
             setTimeout(() => { isBusy = false; }, 1000); // 1secs after cliking
-            
+
             if (!isOpen) {
                 clickprompt.setAttribute("visible", "false");
                 model.emit("popup");
@@ -75,7 +75,8 @@
                 isOpen = true;
         
             } else {
-                clickprompt.setAttribute("visible", "true");                model.emit("resetFloat");
+                clickprompt.setAttribute("visible", "true");                
+                model.emit("resetFloat");
                 model.setAttribute("scale", "0 0 0");
                 model.setAttribute("position", "0 0 0");
                 video.pause();
