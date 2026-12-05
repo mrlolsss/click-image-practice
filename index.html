@@ -90,6 +90,38 @@
                 }
             }
         });
+
+        // possibly moving the 3d model moving
+
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+
+        // to strat dragging mouse or phone touch
+        window.addEventListener("pointerdown", (e) => {
+          if (!isOpen) return;
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        //spin the 3d model while dragging
+        window.addEventListener("pointermove", (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - prevX;
+            const deltaY = e.clientY - prevY;
+
+            model.object3D.rotation.y += deltaX * 0.01; // spin ledt or right
+            model.object3D.rotation.X += deltaY * 0.01; // tilt up and down
+
+            prevX = e.clientX;
+            prevY = e.clientY;
+        });
+
+        // whenver u stop dragging
+        window.addEventListener("pointerup", () => {
+            isDragging = false;
+        });
        </script>
     </body>
  </html>
