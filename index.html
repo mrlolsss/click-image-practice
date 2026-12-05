@@ -22,7 +22,7 @@
         <a-assets>
             <img id="card" src="./image/hero.png" />
             <a-asset-item id="model" src="./3d/pc.glb"></a-asset-item>
-            <video id="pc-video" src="./video/pc.mp4" preload="auto" loop muted play webkit-playsinline crossorigin="anonymous"></video>
+            <video id="pc-video" src="./video/pc.mp4" preload="auto" loop muted playsinline webkit-playsinline crossorigin="anonymous"></video>
         </a-assets>
         
         <!-- position the image to camera -->
@@ -94,9 +94,10 @@
                     text.emit("resetFloat");
                     text.setAttribute("scale", "0 0 0");
                     text.setAttribute("position", "0 0 0");
-                isOpen = false;
-                }
+            
+            isOpen = false;
             }
+          }
         });
 
         // possibly moving the 3d model moving
@@ -109,6 +110,7 @@
         window.addEventListener("pointerdown", (e) => {
           if (!isOpen) return;
           isDragging = true;
+          model.emit("resetFloat"); //stop float animation from pulling position back
           prevX = e.clientX;
           prevY = e.clientY;
         });
