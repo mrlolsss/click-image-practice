@@ -1,0 +1,86 @@
+<!-- using aframe type thing -->
+ <html>
+    <head>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.7.0/dist/aframe-extras.min.js"></script>
+    </head>
+    <body>
+
+        <!-- for clicking an image to get the 3d or anything  cursor and rayOrigin-->
+
+      <a-scene background="color: #3E0D6E" cursor="rayOrigin: mouse" xr-mode-ui="enabled: false">
+        <a-assets>
+            <img id="card" src="./image/hero.png" />
+            <a-asset-item id="model" src="./3d/pc.glb"></a-asset-item>
+            <video id="pc-video" src="./video/pc.mp4" preload="auto" loop muted play webkit-playsinline crossorigin="anonymous"></video>
+        </a-assets>
+        
+        <!-- position the image to camera -->
+
+        <a-camera position="0 0 2.5" look-controls="enabled: false"></a-camera>
+
+        <!-- where eveything gonna happen fomr ur a-assets i believe-->
+         <a-entity>
+            
+            <!-- this for image built in and u click it to generate the given assets -->
+
+            <a-plane id="card-click" src="#card" position="0 0 0" height="1" width="1"></a-plane>
+            <a-gltf-model id="model0" src="#model" position="0 0 0" scale="0 0 0" rotation="0 0 0"
+            animation__scale="property: scale; from: 0 0 0; to: 0.4 0.4 0.4; dur: 1000; easing: easeOutBack; startEvents: popup"
+            animation__pos="property: position; from: 0 0 0; to: -0.3 0 0.3; dur: 1000; easing: easeOutBack; startEvents: popup"
+            animation__float="property: position; from: -0.3 0 0.3; to: -0.3 0.1 0.3; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate; startEvents: animationcomplete__pos; pauseEvents: resetFloat"></a-gltf-model>
+            <a-text id="pctext" text="value: This is example what dekstop gaming PC looks like; color: #FFFFFF; align: center; width: 3" position="0 0 0" scale="0 0 0" rotation="0 0 0"
+            animation__scale="property: scale; from: 0 0 0; to: 0.6 0.6 0.6; dur: 1000; delay: 700; easing: easeOutBack; startEvents: popup"
+            animation__pos="property: position; from: 0 0 0; to: 0 0.6 0.3; dur: 1000; delay: 700; easing: easeOutBack; startEvents: popup"
+            animation__float="property: scale; from: 0.6 0.6 0.6; to: 0.5 0.5 0.5; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate; startEvents: animationcomplete__pos; pauseEvents: resetFloat"></a-text>
+            <a-text id="click-prompt" text="value: Click Image!; color: #FFFFFF; align: center; width: 3" visible="true" position="0 -0.6 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-text>
+            <a-video id="slide-video" src="#pc-video" visible="false" position="0 0 0" rotation="0 0 0" height="0.5626" width="1"
+            animation__pos="property: position; from: 0 0 0; to: 0 -0.83 -0.05; dur: 1000; easing: easeOutCubic; startEvents: slide"></a-video>
+         </a-entity>
+      </a-scene>
+      <!-- script to activate entity maybe -->
+       <script>
+          const cardclick = document.querySelector("#card-click");
+          const model = document.querySelector("#model0");
+          const text = document.querySelector("#pctext");
+          const clickprompt = document.querySelector("#click-prompt")
+          const video = document.querySelector("#pc-video");
+          const slidevideo = document.querySelector("#slide-video");
+          let isOpen = false;
+
+        // click on target to generate eveything
+
+        model.addEventListener("animationcomplete__pos", () => {
+            if (isOpen && text) {
+                text.emit("popup");
+            }
+        });        
+
+        cardclick.addEventListener("click", () => {
+            if (!isOpen) {
+                clickprompt.setAttribute("visible", "false");
+                model.emit("popup");
+                video.play();
+                slidevideo.setAttribute("visible", "true");
+                slidevideo.emit("slide");
+                isOpen = true;
+        
+            } else {
+                clickprompt.setAttribute("visible", "true");                model.emit("resetFloat");
+                model.setAttribute("scale", "0 0 0");
+                model.setAttribute("position", "0 0 0");
+                video.pause();
+                slidevideo.setAttribute("visible", "false");
+                slidevideo.setAttribute("position", "0 0 0");
+                if (text) {
+                    text.emit("resetFloat");
+                    text.setAttribute("scale", "0 0 0");
+                    text.setAttribute("position", "0 0 0");
+                isOpen = false;
+                }
+            }
+        });
+       </script>
+    </body>
+ </html>
