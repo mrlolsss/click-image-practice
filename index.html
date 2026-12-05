@@ -60,7 +60,16 @@
           let isOpen = false;
           let isBusy = false;
 
-        // click on target to generate eveything
+          // possibly moving the 3d model moving
+
+          let isDragging = false;
+          let wasDragged = false; // Tracks whether the pointer actually moved
+          let startX = 0;
+          let startY = 0;
+          let prevX = 0;
+          let prevY = 0;
+
+         // click on target to generate eveything
 
         model.addEventListener("animationcomplete__pos", () => {
             if (isOpen && text) {
@@ -69,6 +78,11 @@
         });        
 
         cardclick.addEventListener("click", () => {
+            // Only trigger open/close if it was a clean tap (NOT a drag!)
+            if (wasDragged) {
+                wasDragged = false;
+                return;
+            }
             if (isBusy) return; // to ignore spam click while animating
             isBusy = true;
             setTimeout(() => { isBusy = false; }, 1000); // 1secs after cliking
@@ -100,14 +114,13 @@
           }
         });
 
-        // possibly moving the 3d model moving
-
-        let isDragging = false;
-        let prevX = 0;
-        let prevY = 0;
 
         // to strat dragging mouse or phone touch
         window.addEventListener("pointerdown", (e) => {
+          startX = e.clientX;
+          startY = e.clientY;
+          wasDragged = false;
+
           if (!isOpen) return;
           isDragging = true;
           model.emit("resetFloat"); //stop float animation from pulling position back
@@ -117,6 +130,11 @@
 
         //spin the 3d model while dragging
         window.addEventListener("pointermove", (e) => {
+            // 2. If moved > 5px, mark as a drag (not a tap/click)
+            if (Math.abs(e.clientX - startX) > 5 || Math.abs(e.clientY - startY) > 5) {
+              wasDragged = true;           
+            }
+
             if (!isDragging) return;
             const deltaX = e.clientX - prevX;
             const deltaY = e.clientY - prevY;
