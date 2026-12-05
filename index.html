@@ -4,6 +4,13 @@
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
       <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.7.0/dist/aframe-extras.min.js"></script>
+      <style>
+        body {
+          margin: 0;
+          overflow: hidden;
+          touch-action: none; /* prevent refresh the page when dragging on phone */
+        }
+      </style>
     </head>
     <body>
 
@@ -28,7 +35,7 @@
             <!-- this for image built in and u click it to generate the given assets -->
             <!-- possibly think that need to be clickable add raycaster class with class="clickable" -->
 
-            <a-plane id="card-click" src="#card" class="clickable" position="0 0 0" height="1" width="1"></a-plane>
+            <a-plane id="card-click" src="#card" position="0 0 0" height="1" width="1"></a-plane>
             <a-gltf-model id="model0" src="#model" position="0 0 0" scale="0 0 0" rotation="0 0 0"
             animation__scale="property: scale; from: 0 0 0; to: 0.4 0.4 0.4; dur: 1000; easing: easeOutBack; startEvents: popup"
             animation__pos="property: position; from: 0 0 0; to: -0.3 0 0.3; dur: 1000; easing: easeOutBack; startEvents: popup"
@@ -79,6 +86,7 @@
                 model.emit("resetFloat");
                 model.setAttribute("scale", "0 0 0");
                 model.setAttribute("position", "0 0 0");
+                model.setAttribute("rotation", "0 0 0");
                 video.pause();
                 slidevideo.setAttribute("visible", "false");
                 slidevideo.setAttribute("position", "0 0 0");
@@ -111,8 +119,8 @@
             const deltaX = e.clientX - prevX;
             const deltaY = e.clientY - prevY;
 
-            model.object3D.rotation.y += deltaX * 0.01; // spin ledt or right
-            model.object3D.rotation.X += deltaY * 0.01; // tilt up and down
+            model.object3D.rotation.y += deltaY * 0.005; // spin ledt or right
+            model.object3D.rotation.x -= deltaX * 0.005; // tilt up and down
 
             prevX = e.clientX;
             prevY = e.clientY;
