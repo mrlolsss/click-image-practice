@@ -18,7 +18,7 @@
         <!-- also adding raycaster="objects: .clickable" to <a-scene> to make thing clickable -->
 
 
-      <a-scene background="color: #3E0D6E" cursor="rayOrigin: mouse" xr-mode-ui="enabled: false">
+      <a-scene background="color: #3E0D6E" cursor="rayOrigin: mouse" raycaster="objects: .clickable" xr-mode-ui="enabled: false">
         <a-assets>
             <img id="card" src="./image/hero.png" />
             <a-asset-item id="model" src="./3d/pc.glb"></a-asset-item>
@@ -35,7 +35,7 @@
             <!-- this for image built in and u click it to generate the given assets -->
             <!-- possibly think that need to be clickable add raycaster class with class="clickable" -->
 
-            <a-plane id="card-click" src="#card" position="0 0 0" height="1" width="1"></a-plane>
+            <a-plane id="card-click" src="#card" class="clickable" position="0 0 0" height="1" width="1"></a-plane>
             <a-gltf-model id="model0" src="#model" position="0 0 0" scale="0 0 0" rotation="0 0 0"
             animation__scale="property: scale; from: 0 0 0; to: 0.4 0.4 0.4; dur: 1000; easing: easeOutBack; startEvents: popup"
             animation__pos="property: position; from: 0 0 0; to: -0.3 0 0.3; dur: 1000; easing: easeOutBack; startEvents: popup"
