@@ -8,7 +8,7 @@
         body {
           margin: 0;
           overflow: hidden;
-          touch-action: none; /* prevent refresh the page when dragging on phone */
+          touch-action: none; /* prevent refresh the page when dragging on phone */ 
         }
       </style>
     </head>
@@ -40,15 +40,17 @@
             animation__scale="property: scale; from: 0 0 0; to: 0.4 0.4 0.4; dur: 1000; easing: easeOutBack; startEvents: popup"
             animation__pos="property: position; from: 0 0 0; to: -0.3 0 0.3; dur: 1000; easing: easeOutBack; startEvents: popup"
             animation__float="property: position; from: -0.3 0 0.3; to: -0.3 0.1 0.3; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate; startEvents: animationcomplete__pos; pauseEvents: resetFloat"></a-gltf-model>
-            <a-text id="pctext" text="value: This is example what dekstop gaming PC looks like; color: #FFFFFF; align: center; width: 3" position="0 0 0" scale="0 0 0" rotation="0 0 0"
+            <a-text id="pctext" text="value: This is example what desktop gaming PC looks like; color: #FFFFFF; align: center; width: 3" position="0 0 0" scale="0 0 0" rotation="0 0 0"
             animation__scale="property: scale; from: 0 0 0; to: 0.6 0.6 0.6; dur: 1000; delay: 900; easing: easeOutBack; startEvents: popup"
             animation__pos="property: position; from: 0 0 0; to: 0 0.6 0.3; dur: 1000; delay: 900; easing: easeOutBack; startEvents: popup"
-            animation__float="property: scale; from: 0.6 0.6 0.6; to: 0.5 0.5 0.5; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate; startEvents: animationcomplete__pos; pauseEvents: resetFloat"></a-text>
+            animation__float="property: scale; from: 0.6 0.6 0.6; to: 0.5 0.5 0.5; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate; startEvents: animationcomplete__pos; pauseEvents: resetFloat; resumeEvents: resumeFloat"></a-text>
             <a-text id="click-prompt" text="value: Click Image!; color: #FFFFFF; align: center; width: 3" visible="true" position="0 -0.6 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-text>
             <a-video id="slide-video" src="#pc-video" visible="false" position="0 0 0" rotation="0 0 0" height="0.5626" width="1"
             animation__pos="property: position; from: 0 0 0; to: 0 -0.83 -0.05; dur: 1000; easing: easeOutCubic; startEvents: slide"></a-video>
          </a-entity>
       </a-scene>
+
+
       <!-- script to activate entity maybe -->
        <script>
           const cardclick = document.querySelector("#card-click");
@@ -72,47 +74,10 @@
          // click on target to generate eveything
 
         model.addEventListener("animationcomplete__pos", () => {
-            if (isOpen && text) {
-                text.emit("popup");
-            }
-        });        
-
-        cardclick.addEventListener("click", () => {
-            // Only trigger open/close if it was a clean tap (NOT a drag!)
-            if (wasDragged) {
-                wasDragged = false;
-                return;
-            }
-            if (isBusy) return; // to ignore spam click while animating
-            isBusy = true;
-            setTimeout(() => { isBusy = false; }, 1000); // 1secs after cliking
-
-            if (!isOpen) {
-                clickprompt.setAttribute("visible", "false");
-                model.emit("popup");
-                video.play();
-                slidevideo.setAttribute("visible", "true");
-                slidevideo.emit("slide");
-                isOpen = true;
-        
-            } else {
-                clickprompt.setAttribute("visible", "true");                
-                model.emit("resetFloat");
-                model.setAttribute("scale", "0 0 0");
-                model.setAttribute("position", "0 0 0");
-                model.setAttribute("rotation", "0 0 0");
-                video.pause();
-                slidevideo.setAttribute("visible", "false");
-                slidevideo.setAttribute("position", "0 0 0");
-                if (text) {
-                    text.emit("resetFloat");
-                    text.setAttribute("scale", "0 0 0");
-                    text.setAttribute("position", "0 0 0");
-            
-            isOpen = false;
-            }
+          if (isOpen && text) {
+            text.emit("popup");
           }
-        });
+        });        
 
 
         // to strat dragging mouse or phone touch
@@ -123,6 +88,7 @@
 
           if (!isOpen) return;
           isDragging = true;
+          if (e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId);
           model.emit("resetFloat"); //stop float animation from pulling position back
           prevX = e.clientX;
           prevY = e.clientY;
@@ -131,25 +97,84 @@
         //spin the 3d model while dragging
         window.addEventListener("pointermove", (e) => {
             // 2. If moved > 5px, mark as a drag (not a tap/click)
-            if (Math.abs(e.clientX - startX) > 5 || Math.abs(e.clientY - startY) > 5) {
-              wasDragged = true;           
-            }
+        if (Math.abs(e.clientX - startX) > 5 || Math.abs(e.clientY - startY) > 5) {
+          wasDragged = true;           
+          }
 
-            if (!isDragging) return;
-            const deltaX = e.clientX - prevX;
-            const deltaY = e.clientY - prevY;
+        if (!isDragging) return;
+        const deltaX = e.clientX - prevX;
+        const deltaY = e.clientY - prevY;
 
-            model.object3D.position.x += deltaX * 0.005; // spin ledt or right
-            model.object3D.position.y -= deltaY * 0.005; // tilt up and down
+        model.object3D.position.x += deltaX * 0.005; // spin ledt or right
+        model.object3D.position.y -= deltaY * 0.005; // tilt up and down
 
 
-            prevX = e.clientX;
-            prevY = e.clientY;
+        prevX = e.clientX;
+        prevY = e.clientY;
         });
 
         // whenver u stop dragging
+        // my also when u move and stop dragging so 
+        // 3d or anything continue float animation
+        // for thing that using float animation to continue i gueess if model can move around
         window.addEventListener("pointerup", () => {
+          if (!isDragging) return;
             isDragging = false;
+          
+          // 3d model position
+          const pos = model.obeject3D.position;
+
+          // updateing the float animation
+          model.setAttribute("animation__float", {
+            from: `${pos.x} ${pos.y} ${pos.z}`,
+            to: `${pos.x} ${pos.y + 0.1} ${pos.z}`,
+          });
+
+          // restart animation
+          model.emit("resumeFloat");
+
+
+        });
+
+        cardclick.addEventListener("click", () => {
+            // Only trigger open/close if it was a clean tap (NOT a drag!)
+        if (wasDragged) {
+                wasDragged = false;
+                return;
+        }
+        if (isBusy) return; // to ignore spam click while animating
+            isBusy = true;
+            setTimeout(() => { isBusy = false; }, 1000); // 1secs after cliking
+
+        if (!isOpen) {
+                clickprompt.setAttribute("visible", "false");
+                model.emit("popup");
+                video.play();
+                slidevideo.setAttribute("visible", "true");
+                slidevideo.emit("slide");
+                isOpen = true;
+        
+        } else {
+                clickprompt.setAttribute("visible", "true");                
+                model.emit("resetFloat");
+                //resetting the float animation when stop dragging
+                model.setAttribute("animation__float", {
+                  from: "-0.3 0 0.3",
+                  to: "-0.3 0.1 0.3",
+                });
+                model.setAttribute("scale", "0 0 0");
+                model.setAttribute("position", "0 0 0");
+                model.setAttribute("rotation", "0 0 0");
+                video.pause();
+                slidevideo.setAttribute("visible", "false");
+                slidevideo.setAttribute("position", "0 0 0");
+          if (text) {
+                    text.emit("resetFloat");
+                    text.setAttribute("scale", "0 0 0");
+                    text.setAttribute("position", "0 0 0");
+              }
+          isOpen = false; 
+          }
         });
        </script>
     </body>
