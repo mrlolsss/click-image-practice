@@ -1,0 +1,8 @@
+/* html tag no . class have . */ 
+/* follw by class name */
+
+body {
+          margin: 0;
+          overflow: hidden;
+          touch-action: none; /* prevent refresh the page when dragging on phone */ 
+        }
